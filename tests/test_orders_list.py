@@ -1,8 +1,10 @@
+import allure
 from helpers.api import Api
 from helpers import helpers as h
 
 
 class TestCreateOrder:
+    @allure.title("Список заказов")
     def test_orders_list(self):
 
         api = Api()
@@ -14,4 +16,5 @@ class TestCreateOrder:
 
         orders_list = api.get_orders_list()
 
-        assert len(orders_list.json()["orders"]) >= 1
+        with allure.step("Получен список заказов"):
+            assert len(orders_list.json()["orders"]) >= 1

@@ -2,6 +2,7 @@ import random
 import string
 from helpers.api import Api
 from faker import Faker
+from allure import step
 
 
 api = Api()
@@ -22,7 +23,7 @@ def get_fake_name():
     new_name = fake.first_name()
     return new_name
 
-
+@step("Удаление курьера")
 def get_id_and_delete_courier(login, password):
     courier_id = get_courier_id(login, password)
     api.delete_courier(courier_id)
@@ -59,7 +60,7 @@ def register_new_courier_and_return_login_password():
 
     return login_pass
 
-
+@step("Генерация данных для заказа")
 def get_data_for_order():
     faker = Faker()
 

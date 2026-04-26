@@ -16,3 +16,6 @@ NOT_ALL_DATA_TEXT = (
 NOT_ALL_DATA_TEXT_LOGIN = '{"code":400,"message":"Недостаточно данных для входа"}'
 
 NO_SUCH_USER_TEXT = '{"code":404,"message":"Учетная запись не найдена"}'
+
+ALLURE_RESULT_CORRECT_TEXT = "Текст ответа корректный"
+ALLURE_RESULT_CORRECT_CODE = "Код ответа корректный"
