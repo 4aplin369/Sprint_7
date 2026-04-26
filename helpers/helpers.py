@@ -1,24 +1,19 @@
-import requests
 import random
 import string
-import src.data as d
-
+from helpers.api import Api
 from faker import Faker
 
 
-def get_fake_login():
-    # fake = Faker()
-    # new_login = fake.word()
-    new_login = generate_random_string(10)
+api = Api()
 
+
+def get_fake_login():
+    new_login = generate_random_string(10)
     return new_login
 
 
 def get_fake_password():
-    # fake = Faker()
-    # new_password = fake.word()
     new_password = generate_random_string(10)
-
     return new_password
 
 
@@ -28,34 +23,15 @@ def get_fake_name():
     return new_name
 
 
-def delete_courier(courier_id):
-    r = requests.delete(
-        d.DELETE_COURIER_URL + str(courier_id),
-        headers={"Content-Type": "application/json"},
-    )
-    print("12321----------" + r.text)
-    return r.text
+def get_id_and_delete_courier(login, password):
+    courier_id = get_courier_id(login, password)
+    api.delete_courier(courier_id)
 
 
 def get_courier_id(login, password):
-    payload = {"login": login, "password": password}
-    # r = requests.post(d.LOGIN_COURIER_URL, json={"login": login, "password": password}, headers={"Content-Type": "application/json"})
-    r = requests.post(
-        d.LOGIN_COURIER_URL, json=payload, headers={"Content-Type": "application/json"}
-    )
-
-    print("get courier id 12321 --------- " + r.text)
+    r = api.login_courier(login, password)
     r_json = r.json()
-    print(r_json.get("id"))
-    # print(r.text.id) #####################################################
     return r_json.get("id")
-
-
-def register_new_courier(login, password, name):
-    payload = {"login": login, "password": password, "firstName": name}
-    requests.post(
-        d.CREATE_COURIER_URL, json=payload, headers={"Content-Type": "application/json"}
-    )
 
 
 def generate_random_string(length):
@@ -74,7 +50,7 @@ def register_new_courier_and_return_login_password():
 
     payload = {"login": login, "password": password, "firstName": first_name}
 
-    response = requests.post(d.CREATE_COURIER_URL, data=payload)
+    response = api.create_courier_with_payload(payload)
 
     if response.status_code == 201:
         login_pass.append(login)
@@ -82,3 +58,20 @@ def register_new_courier_and_return_login_password():
         login_pass.append(first_name)
 
     return login_pass
+
+
+def get_data_for_order():
+    faker = Faker()
+
+    data_for_order = {
+        "firstName": faker.first_name(),
+        "lastName": faker.last_name(),
+        "address": faker.address(),
+        "metroStation": random.randint(1, 5),
+        "phone": faker.phone_number(),
+        "rentTime": random.randint(1, 5),
+        "deliveryDate": str(faker.future_date(end_date="+10d")),
+        "comment": faker.text(),
+        "color": [""],
+    }
+    return data_for_order
